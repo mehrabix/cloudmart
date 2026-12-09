@@ -9,6 +9,10 @@ spec:
     repoURL: https://blob.istio.io/istio-release/charts
     chart: istiod
     targetRevision: 1.32.1
+    helm:
+      parameters:
+        - name: autoscaleEnabled
+          value: "false"
   destination:
     server: https://kubernetes.default.svc
     namespace: istio-system
