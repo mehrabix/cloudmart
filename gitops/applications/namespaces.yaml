@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://gitlab.com/mehrabix/cloudmart.git
+    repoURL: https://github.com/mehrabix/cloudmart.git
     targetRevision: main
     path: infrastructure/kubernetes/namespaces
     directory:
