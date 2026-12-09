@@ -1,0 +1,19 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: echo-virtualservice
+  namespace: cloudmart
+spec:
+  hosts:
+    - cloudmart.local
+  gateways:
+    - cloudmart-gateway
+  http:
+    - match:
+        - uri:
+            prefix: /
+      route:
+        - destination:
+            host: echo-service.cloudmart.svc.cluster.local
+            port:
+              number: 8080

@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: istio-traffic-config
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mehrabix/cloudmart.git
+    targetRevision: main
+    path: infrastructure/istio/traffic
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cloudmart
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
