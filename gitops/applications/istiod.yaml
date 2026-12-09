@@ -4,6 +4,12 @@ metadata:
   name: istiod
   namespace: argocd
 spec:
+  ignoreDifferences:
+    - group: admissionregistration.k8s.io
+      kind: ValidatingWebhookConfiguration
+      name: istio-validator-istio-system
+      jsonPointers:
+        - /webhooks/0/failurePolicy
   project: default
   source:
     repoURL: https://blob.istio.io/istio-release/charts
