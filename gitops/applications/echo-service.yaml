@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: echo-service
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mehrabix/cloudmart.git
+    targetRevision: main
+    path: apps/echo-service
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cloudmart
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
