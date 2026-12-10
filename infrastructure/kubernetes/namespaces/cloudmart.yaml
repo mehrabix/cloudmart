@@ -4,3 +4,4 @@ metadata:
   name: cloudmart
   labels:
     app.kubernetes.io/part-of: cloudmart
+    istio-injection: enabled
