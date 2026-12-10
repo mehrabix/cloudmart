@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echo-resilience-healthy
+  namespace: cloudmart
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: echo-resilience
+      variant: healthy
+  template:
+    metadata:
+      labels:
+        app: echo-resilience
+        variant: healthy
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0.0
+          args:
+            - "-listen=:8080"
+            - "-text=Healthy resilience backend"
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            requests:
+              cpu: 25m
+              memory: 24Mi
+            limits:
+              cpu: 100m
+              memory: 48Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echo-resilience-faulty
+  namespace: cloudmart
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: echo-resilience
+      variant: faulty
+  template:
+    metadata:
+      labels:
+        app: echo-resilience
+        variant: faulty
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0.0
+          args:
+            - "-listen=:8080"
+            - "-status-code=500"
+            - "-text=Intentional HTTP 500 for resilience testing"
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            requests:
+              cpu: 25m
+              memory: 24Mi
+            limits:
+              cpu: 100m
+              memory: 48Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: echo-resilience-service
+  namespace: cloudmart
+spec:
+  type: ClusterIP
+  selector:
+    app: echo-resilience
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP
